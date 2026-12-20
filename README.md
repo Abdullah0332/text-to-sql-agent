@@ -61,7 +61,7 @@ Failures are reported by category: `no_sql`, `guard_rejected`, `execution_error`
 
 ## How to run
 
-Requires Python 3.10 or newer.
+Requires Python 3.11 or newer.
 
 ```bash
 python3 -m venv .venv
@@ -107,7 +107,7 @@ pytest -q
 
 The suite needs no API key and no network. It covers the data generator (same seed gives the same database), schema introspection, the guard (accepted and rejected statements), the executor (authorizer, read-only mode, row limit, time limit), the retry loop, the scoring rules and the CLI. The `AnthropicLLM` tests inject a fake client and check the request that would be sent; they are skipped if the SDK is not installed.
 
-The GitHub Actions workflow in `.github/workflows/tests.yml` runs the linter, the tests and the offline evaluation self-check on Python 3.10, 3.12 and 3.13. All three jobs passed on 20 December 2026.
+The GitHub Actions workflow in `.github/workflows/tests.yml` runs the linter, the tests and the offline evaluation self-check on Python 3.11, 3.13 and 3.15. All three jobs passed on 20 December 2026.
 
 ## Results
 

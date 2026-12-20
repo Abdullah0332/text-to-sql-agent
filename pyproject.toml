@@ -7,7 +7,7 @@ name = "text2sql-agent"
 version = "0.1.0"
 description = "Natural-language questions to SQL over SQLite, with a read-only guard and an execution-accuracy evaluation set"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = "MIT"
 authors = [{ name = "Muhammad Abdullah Khan" }]
 # The core has no third-party dependencies: sqlite3, argparse and json are stdlib.
