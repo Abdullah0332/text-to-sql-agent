@@ -107,7 +107,7 @@ pytest -q
 
 The suite needs no API key and no network. It covers the data generator (same seed gives the same database), schema introspection, the guard (accepted and rejected statements), the executor (authorizer, read-only mode, row limit, time limit), the retry loop, the scoring rules and the CLI. The `AnthropicLLM` tests inject a fake client and check the request that would be sent; they are skipped if the SDK is not installed.
 
-The GitHub Actions workflow in `.github/workflows/tests.yml` runs the linter, the tests and the offline evaluation self-check on Python 3.10, 3.12 and 3.13.
+The GitHub Actions workflow in `.github/workflows/tests.yml` runs the linter, the tests and the offline evaluation self-check on Python 3.10, 3.12 and 3.13. All three jobs passed on 20 December 2026.
 
 ## Results
 
@@ -146,7 +146,6 @@ There is no accuracy number for a real model in this repository yet.
 | `text2sql eval --llm anthropic` (execution accuracy of a real model) | An Anthropic API key or an `ant auth login` profile. At most 56 API calls: 28 questions, up to 2 attempts each. The token cost has not been measured. |
 | `text2sql ask "..."` | Same credentials. |
 | `AnthropicLLM` against the live API | Same credentials. Its request shape is unit-tested with a fake client, but no real request has been sent, so the model id, the `output_config` effort setting and the refusal-fallback beta parameters are untested against the service. |
-| The GitHub Actions workflow | A push to GitHub. It has not run. The tests were run locally on Python 3.13 only, not on 3.10 or 3.12. |
 
 ## Limitations
 
