@@ -1,0 +1,600 @@
+{
+  "description": "Evaluation set for the synthetic shop database (seed 7). 'expected' holds the rows a correct query returns; it is generated from 'gold_sql' with `text2sql refresh-expected`.",
+  "cases": [
+    {
+      "id": "e01",
+      "difficulty": "easy",
+      "ordered": false,
+      "question": "How many customers are there?",
+      "gold_sql": "SELECT COUNT(*) FROM customers",
+      "expected": [
+        [
+          120
+        ]
+      ]
+    },
+    {
+      "id": "e02",
+      "difficulty": "easy",
+      "ordered": false,
+      "question": "List the names of all product categories.",
+      "gold_sql": "SELECT name FROM categories",
+      "expected": [
+        [
+          "Coffee"
+        ],
+        [
+          "Tea"
+        ],
+        [
+          "Equipment"
+        ],
+        [
+          "Mugs"
+        ],
+        [
+          "Snacks"
+        ],
+        [
+          "Accessories"
+        ]
+      ]
+    },
+    {
+      "id": "e03",
+      "difficulty": "easy",
+      "ordered": false,
+      "question": "How many products are out of stock (stock is 0)?",
+      "gold_sql": "SELECT COUNT(*) FROM products WHERE stock = 0",
+      "expected": [
+        [
+          5
+        ]
+      ]
+    },
+    {
+      "id": "e04",
+      "difficulty": "easy",
+      "ordered": true,
+      "question": "What are the name and unit price of the five most expensive products, most expensive first?",
+      "gold_sql": "SELECT name, unit_price FROM products ORDER BY unit_price DESC LIMIT 5",
+      "expected": [
+        [
+          "French Press",
+          102.38
+        ],
+        [
+          "Milk Frother",
+          80.65
+        ],
+        [
+          "Espresso Tamper",
+          76.12
+        ],
+        [
+          "Pour Over Kit",
+          71.65
+        ],
+        [
+          "Hand Grinder",
+          68.45
+        ]
+      ]
+    },
+    {
+      "id": "e05",
+      "difficulty": "easy",
+      "ordered": false,
+      "question": "How many customers live in Germany?",
+      "gold_sql": "SELECT COUNT(*) FROM customers WHERE country = 'Germany'",
+      "expected": [
+        [
+          28
+        ]
+      ]
+    },
+    {
+      "id": "e06",
+      "difficulty": "easy",
+      "ordered": false,
+      "question": "How many orders have the status 'cancelled'?",
+      "gold_sql": "SELECT COUNT(*) FROM orders WHERE status = 'cancelled'",
+      "expected": [
+        [
+          42
+        ]
+      ]
+    },
+    {
+      "id": "e07",
+      "difficulty": "easy",
+      "ordered": false,
+      "question": "Which cities do customers from Austria live in? List each city once.",
+      "gold_sql": "SELECT DISTINCT city FROM customers WHERE country = 'Austria'",
+      "expected": [
+        [
+          "Graz"
+        ],
+        [
+          "Vienna"
+        ]
+      ]
+    },
+    {
+      "id": "e08",
+      "difficulty": "easy",
+      "ordered": false,
+      "question": "How many orders were placed in 2025?",
+      "gold_sql": "SELECT COUNT(*) FROM orders WHERE order_date BETWEEN '2025-01-01' AND '2025-12-31'",
+      "expected": [
+        [
+          292
+        ]
+      ]
+    },
+    {
+      "id": "m01",
+      "difficulty": "medium",
+      "ordered": false,
+      "question": "How many products are in each category? Give the category name and the number of products.",
+      "gold_sql": "SELECT c.name, COUNT(*) FROM products p JOIN categories c ON c.category_id = p.category_id GROUP BY c.category_id",
+      "expected": [
+        [
+          "Coffee",
+          7
+        ],
+        [
+          "Tea",
+          6
+        ],
+        [
+          "Equipment",
+          7
+        ],
+        [
+          "Mugs",
+          6
+        ],
+        [
+          "Snacks",
+          7
+        ],
+        [
+          "Accessories",
+          7
+        ]
+      ]
+    },
+    {
+      "id": "m02",
+      "difficulty": "medium",
+      "ordered": true,
+      "question": "How many customers are there per country? Give the country and the count, largest count first, ties ordered by country name.",
+      "gold_sql": "SELECT country, COUNT(*) AS n FROM customers GROUP BY country ORDER BY n DESC, country",
+      "expected": [
+        [
+          "Germany",
+          28
+        ],
+        [
+          "France",
+          26
+        ],
+        [
+          "Austria",
+          23
+        ],
+        [
+          "Switzerland",
+          16
+        ],
+        [
+          "Spain",
+          15
+        ],
+        [
+          "Netherlands",
+          12
+        ]
+      ]
+    },
+    {
+      "id": "m03",
+      "difficulty": "medium",
+      "ordered": false,
+      "question": "What is the average unit price of products in the Coffee category, rounded to 2 decimals?",
+      "gold_sql": "SELECT ROUND(AVG(p.unit_price), 2) FROM products p JOIN categories c ON c.category_id = p.category_id WHERE c.name = 'Coffee'",
+      "expected": [
+        [
+          11.27
+        ]
+      ]
+    },
+    {
+      "id": "m04",
+      "difficulty": "medium",
+      "ordered": true,
+      "question": "How many orders were placed in each month of 2024? Give the month as YYYY-MM and the count, in month order.",
+      "gold_sql": "SELECT strftime('%Y-%m', order_date) AS month, COUNT(*) FROM orders WHERE order_date LIKE '2024-%' GROUP BY month ORDER BY month",
+      "expected": [
+        [
+          "2024-01",
+          29
+        ],
+        [
+          "2024-02",
+          16
+        ],
+        [
+          "2024-03",
+          24
+        ],
+        [
+          "2024-04",
+          24
+        ],
+        [
+          "2024-05",
+          34
+        ],
+        [
+          "2024-06",
+          26
+        ],
+        [
+          "2024-07",
+          36
+        ],
+        [
+          "2024-08",
+          27
+        ],
+        [
+          "2024-09",
+          32
+        ],
+        [
+          "2024-10",
+          22
+        ],
+        [
+          "2024-11",
+          19
+        ],
+        [
+          "2024-12",
+          19
+        ]
+      ]
+    },
+    {
+      "id": "m05",
+      "difficulty": "medium",
+      "ordered": false,
+      "question": "What is the total revenue from completed orders, rounded to 2 decimals? Revenue is quantity times the unit price recorded on the order item.",
+      "gold_sql": "SELECT ROUND(SUM(oi.quantity * oi.unit_price), 2) FROM order_items oi JOIN orders o ON o.order_id = oi.order_id WHERE o.status = 'completed'",
+      "expected": [
+        [
+          91191.84
+        ]
+      ]
+    },
+    {
+      "id": "m06",
+      "difficulty": "medium",
+      "ordered": false,
+      "question": "How many customers have never placed an order?",
+      "gold_sql": "SELECT COUNT(*) FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id)",
+      "expected": [
+        [
+          12
+        ]
+      ]
+    },
+    {
+      "id": "m07",
+      "difficulty": "medium",
+      "ordered": true,
+      "question": "Which five products sold the most units in completed orders? Give the product name and the total units, highest first.",
+      "gold_sql": "SELECT p.name, SUM(oi.quantity) AS units FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN products p ON p.product_id = oi.product_id WHERE o.status = 'completed' GROUP BY p.product_id ORDER BY units DESC LIMIT 5",
+      "expected": [
+        [
+          "Chai Mix",
+          136
+        ],
+        [
+          "Peppermint",
+          132
+        ],
+        [
+          "Pour Over Kit",
+          125
+        ],
+        [
+          "Earl Grey",
+          119
+        ],
+        [
+          "Single Origin Ethiopia",
+          118
+        ]
+      ]
+    },
+    {
+      "id": "m08",
+      "difficulty": "medium",
+      "ordered": false,
+      "question": "How many orders are there for each status? Give the status and the count.",
+      "gold_sql": "SELECT status, COUNT(*) FROM orders GROUP BY status",
+      "expected": [
+        [
+          "cancelled",
+          42
+        ],
+        [
+          "completed",
+          515
+        ],
+        [
+          "returned",
+          43
+        ]
+      ]
+    },
+    {
+      "id": "m09",
+      "difficulty": "medium",
+      "ordered": false,
+      "question": "How many distinct customers placed at least one order in 2024?",
+      "gold_sql": "SELECT COUNT(DISTINCT customer_id) FROM orders WHERE order_date LIKE '2024-%'",
+      "expected": [
+        [
+          104
+        ]
+      ]
+    },
+    {
+      "id": "m10",
+      "difficulty": "medium",
+      "ordered": false,
+      "question": "What share of all orders was returned? Give a percentage rounded to 2 decimals.",
+      "gold_sql": "SELECT ROUND(100.0 * SUM(status = 'returned') / COUNT(*), 2) FROM orders",
+      "expected": [
+        [
+          7.17
+        ]
+      ]
+    },
+    {
+      "id": "h01",
+      "difficulty": "hard",
+      "ordered": true,
+      "question": "What is the revenue from completed orders per category? Give the category name and the revenue rounded to 2 decimals, highest revenue first. Revenue is quantity times the unit price recorded on the order item.",
+      "gold_sql": "SELECT c.name, ROUND(SUM(oi.quantity * oi.unit_price), 2) AS revenue FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN products p ON p.product_id = oi.product_id JOIN categories c ON c.category_id = p.category_id WHERE o.status = 'completed' GROUP BY c.category_id ORDER BY revenue DESC",
+      "expected": [
+        [
+          "Equipment",
+          50852.13
+        ],
+        [
+          "Mugs",
+          13727.39
+        ],
+        [
+          "Accessories",
+          8986.68
+        ],
+        [
+          "Coffee",
+          6813.55
+        ],
+        [
+          "Tea",
+          6506.71
+        ],
+        [
+          "Snacks",
+          4305.38
+        ]
+      ]
+    },
+    {
+      "id": "h02",
+      "difficulty": "hard",
+      "ordered": true,
+      "question": "Who are the top 3 customers by total spend on completed orders? Give the customer id, the name and the total rounded to 2 decimals, highest first. Spend is quantity times the unit price recorded on the order item.",
+      "gold_sql": "SELECT cu.customer_id, cu.name, ROUND(SUM(oi.quantity * oi.unit_price), 2) AS total FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN customers cu ON cu.customer_id = o.customer_id WHERE o.status = 'completed' GROUP BY cu.customer_id ORDER BY total DESC LIMIT 3",
+      "expected": [
+        [
+          84,
+          "Clara Becker",
+          2159.87
+        ],
+        [
+          82,
+          "Mateo Schmidt",
+          1796.18
+        ],
+        [
+          13,
+          "Lukas Rossi",
+          1742.7
+        ]
+      ]
+    },
+    {
+      "id": "h03",
+      "difficulty": "hard",
+      "ordered": false,
+      "question": "What is the most expensive product in each category? Give the category name, the product name and its unit price.",
+      "gold_sql": "SELECT c.name, p.name, p.unit_price FROM products p JOIN categories c ON c.category_id = p.category_id WHERE p.unit_price = (SELECT MAX(p2.unit_price) FROM products p2 WHERE p2.category_id = p.category_id)",
+      "expected": [
+        [
+          "Coffee",
+          "House Blend",
+          23.06
+        ],
+        [
+          "Tea",
+          "Earl Grey",
+          17.67
+        ],
+        [
+          "Equipment",
+          "French Press",
+          102.38
+        ],
+        [
+          "Mugs",
+          "Travel Tumbler",
+          31.64
+        ],
+        [
+          "Snacks",
+          "Hazelnut Wafers",
+          10.9
+        ],
+        [
+          "Accessories",
+          "Cleaning Tablets",
+          25.11
+        ]
+      ]
+    },
+    {
+      "id": "h04",
+      "difficulty": "hard",
+      "ordered": true,
+      "question": "Which customers placed more than 9 orders? Give the customer id and the number of orders, most orders first, ties ordered by customer id.",
+      "gold_sql": "SELECT customer_id, COUNT(*) AS n FROM orders GROUP BY customer_id HAVING n > 9 ORDER BY n DESC, customer_id",
+      "expected": [
+        [
+          60,
+          11
+        ],
+        [
+          104,
+          11
+        ],
+        [
+          17,
+          10
+        ],
+        [
+          48,
+          10
+        ],
+        [
+          85,
+          10
+        ]
+      ]
+    },
+    {
+      "id": "h05",
+      "difficulty": "hard",
+      "ordered": false,
+      "question": "What is the average value of a completed order, rounded to 2 decimals? The value of an order is the sum of quantity times unit price over its order items.",
+      "gold_sql": "SELECT ROUND(AVG(order_total), 2) FROM (SELECT SUM(oi.quantity * oi.unit_price) AS order_total FROM order_items oi JOIN orders o ON o.order_id = oi.order_id WHERE o.status = 'completed' GROUP BY o.order_id)",
+      "expected": [
+        [
+          177.07
+        ]
+      ]
+    },
+    {
+      "id": "h06",
+      "difficulty": "hard",
+      "ordered": false,
+      "question": "Which products were never part of a returned order? List the product names.",
+      "gold_sql": "SELECT p.name FROM products p WHERE p.product_id NOT IN (SELECT oi.product_id FROM order_items oi JOIN orders o ON o.order_id = oi.order_id WHERE o.status = 'returned')",
+      "expected": [
+        [
+          "House Blend"
+        ],
+        [
+          "Chai Mix"
+        ],
+        [
+          "French Press"
+        ],
+        [
+          "Gooseneck Kettle"
+        ],
+        [
+          "Butter Cookies"
+        ]
+      ]
+    },
+    {
+      "id": "h07",
+      "difficulty": "hard",
+      "ordered": false,
+      "question": "How many order items were sold at a unit price below the product's current list price?",
+      "gold_sql": "SELECT COUNT(*) FROM order_items oi JOIN products p ON p.product_id = oi.product_id WHERE oi.unit_price < p.unit_price",
+      "expected": [
+        [
+          302
+        ]
+      ]
+    },
+    {
+      "id": "h08",
+      "difficulty": "hard",
+      "ordered": true,
+      "question": "What was the revenue from completed orders placed in 2025 for each customer country? Give the country and the revenue rounded to 2 decimals, highest first. Revenue is quantity times the unit price recorded on the order item.",
+      "gold_sql": "SELECT cu.country, ROUND(SUM(oi.quantity * oi.unit_price), 2) AS revenue FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN customers cu ON cu.customer_id = o.customer_id WHERE o.status = 'completed' AND o.order_date LIKE '2025-%' GROUP BY cu.country ORDER BY revenue DESC",
+      "expected": [
+        [
+          "France",
+          10746.97
+        ],
+        [
+          "Germany",
+          9567.61
+        ],
+        [
+          "Switzerland",
+          6928.81
+        ],
+        [
+          "Austria",
+          6343.13
+        ],
+        [
+          "Spain",
+          5416.58
+        ],
+        [
+          "Netherlands",
+          5014.29
+        ]
+      ]
+    },
+    {
+      "id": "h09",
+      "difficulty": "hard",
+      "ordered": false,
+      "question": "Which month of 2025 had the highest revenue from completed orders? Give the month as YYYY-MM and the revenue rounded to 2 decimals. Revenue is quantity times the unit price recorded on the order item.",
+      "gold_sql": "SELECT strftime('%Y-%m', o.order_date) AS month, ROUND(SUM(oi.quantity * oi.unit_price), 2) AS revenue FROM order_items oi JOIN orders o ON o.order_id = oi.order_id WHERE o.status = 'completed' AND o.order_date LIKE '2025-%' GROUP BY month ORDER BY revenue DESC LIMIT 1",
+      "expected": [
+        [
+          "2025-01",
+          5841.0
+        ]
+      ]
+    },
+    {
+      "id": "h10",
+      "difficulty": "hard",
+      "ordered": false,
+      "question": "How many customers placed orders in both 2024 and 2025?",
+      "gold_sql": "SELECT COUNT(*) FROM (SELECT customer_id FROM orders WHERE order_date LIKE '2024-%' INTERSECT SELECT customer_id FROM orders WHERE order_date LIKE '2025-%')",
+      "expected": [
+        [
+          98
+        ]
+      ]
+    }
+  ]
+}
